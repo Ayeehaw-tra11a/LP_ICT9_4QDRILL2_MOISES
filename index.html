@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>drill2</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 20px;
+      width: 350px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    h1 {
+      color: #a5372b;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: #763532;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #2a2a2a;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      width: 250px;
+    }
+
+    .modal button {
+      margin-top: 15px;
+      background: #862b24;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Heat Index Checker</h1>
+
+  <input type="number" id="temp" placeholder="Temperature (°C)">
+  <input type="number" id="humidity" placeholder="Humidity (%)">
+
+  <button onclick="checkHeatIndex()">Check</button>
+</div>
+
+<div class="modal" id="popup">
+  <div class="modal-content">
+    <p id="popupText"></p>
+    <button onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script>
+function checkHeatIndex() {
+  const temp = parseFloat(document.getElementById('temp').value);
+  const humidity = parseFloat(document.getElementById('humidity').value);
+
+  let heatIndex = 0;
+  let status = '';
+
+  if (temp >= 20 && temp <= 24 && humidity >= 30 && humidity <= 50) {
+    heatIndex = 27;
+    status = 'Comfortable / Cool';
+  } else if (temp >= 25 && temp <= 27 && humidity >= 40 && humidity <= 60) {
+    heatIndex = 30;
+    status = 'Warm';
+  } else if (temp >= 28 && temp <= 31 && humidity >= 50 && humidity <= 70) {
+    heatIndex = 35;
+    status = 'Hot';
+  } else if (temp >= 32 && temp <= 35 && humidity >= 60 && humidity <= 80) {
+    heatIndex = 39;
+    status = 'Very Hot / Caution';
+  } else if (temp >= 36 && humidity >= 70) {
+    heatIndex = 42;
+    status = 'Extreme Heat / Danger';
+  } else {
+    heatIndex = 'N/A';
+    status = 'Out of range';
+  }
+
+  document.getElementById('popupText').innerText = `Heat Index: ${heatIndex} °C\nStatus: ${status}`;
+  document.getElementById('popup').style.display = 'flex';
+}
+
+function closePopup() {
+  document.getElementById('popup').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
